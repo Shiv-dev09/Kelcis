@@ -1,14 +1,10 @@
 import Link from "next/link";
-import { company } from "@/content/site";
+import { KelcisLockup } from "@/components/brand/KelcisLockup";
+import { company, services } from "@/content/site";
+import { footerTagline } from "@/content/home";
 
 type FooterLink = { label: string; href: string };
-
-type FooterColumn = {
-  heading: string;
-  links: readonly FooterLink[];
-  /** Icon-only link rendered after the text links. */
-  social?: { label: string; href: string };
-};
+type FooterColumn = { heading: string; links: readonly FooterLink[] };
 
 /** Official LinkedIn "in" mark. Inherits link colour via currentColor. */
 function LinkedInIcon() {
@@ -28,30 +24,26 @@ function LinkedInIcon() {
 
 const footerColumns: readonly FooterColumn[] = [
   {
-    heading: "Explore",
+    heading: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Services", href: "/services" },
-      { label: "Industries", href: "/industries" },
       { label: "Experience", href: "/experience" },
+      { label: "Industries", href: "/industries" },
     ],
   },
   {
-    heading: "Connect",
-    links: [
-      { label: "Contact", href: "/contact" },
-      { label: company.email, href: `mailto:${company.email}` },
-    ],
-    social: {
-      label: "Kelcis on LinkedIn",
-      href: "https://www.linkedin.com/company/146594637",
-    },
+    heading: "Services",
+    links: services.map((s) => ({
+      label: s.title,
+      href: `/services/${s.slug}`,
+    })),
   },
   {
     heading: "Legal",
     links: [
       { label: "Privacy", href: "/legal/privacy" },
       { label: "Terms of use", href: "/legal/terms" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
@@ -59,75 +51,56 @@ const footerColumns: readonly FooterColumn[] = [
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-cream">
-      <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-12 md:py-28">
-        <div className="grid gap-16 md:grid-cols-2">
-          <p className="max-w-md font-sans text-lg font-semibold leading-snug">
-            Kelcis is a technology consultancy serving the GCC.
-          </p>
+      <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-12 md:py-24">
+        <div className="grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <KelcisLockup />
+            <p className="mt-6 max-w-sm font-serif text-xl font-light leading-snug text-cream/90">
+              {footerTagline}
+            </p>
+            <a
+              href={`mailto:${company.email}`}
+              className="mt-6 inline-block font-serif text-lg font-light transition-colors hover:text-sand"
+            >
+              {company.email}
+            </a>
+          </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
             {footerColumns.map((column) => (
               <div key={column.heading}>
                 <p className="eyebrow mb-6 text-sand">{column.heading}</p>
-                <ul className="space-y-4">
-                  {column.links.map((link) =>
-                    link.href.startsWith("/") ? (
-                      <li key={link.label}>
-                        <Link
-                          href={link.href}
-                          className="font-serif text-lg font-light transition-colors hover:text-sand"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ) : (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          rel="noopener noreferrer"
-                          target={
-                            link.href.startsWith("http") ? "_blank" : undefined
-                          }
-                          className="font-serif text-lg font-light transition-colors hover:text-sand"
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    ),
-                  )}
-                  {column.social && (
-                    <li>
-                      <a
-                        href={column.social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={column.social.label}
-                        className="inline-flex transition-colors hover:text-sand"
+                <ul className="space-y-3">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="font-serif text-lg font-light transition-colors hover:text-sand"
                       >
-                        <LinkedInIcon />
-                      </a>
+                        {link.label}
+                      </Link>
                     </li>
-                  )}
+                  ))}
                 </ul>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-24 flex flex-col justify-between gap-10 border-t border-cream/10 pt-10 md:flex-row md:items-end">
-          <p className="font-serif text-4xl font-light italic md:text-5xl">
-            Quiet execution.
-          </p>
+        <div className="mt-20 flex flex-col justify-between gap-6 border-t border-cream/10 pt-8 sm:flex-row sm:items-center">
           <p className="eyebrow text-sand">
             © {new Date().getFullYear()} {company.legalName} ·{" "}
-            {company.registration} ·{" "}
-            <a
-              href={`mailto:${company.email}`}
-              className="transition-colors hover:text-cream"
-            >
-              {company.email}
-            </a>
+            {company.registration}
           </p>
+          <a
+            href="https://www.linkedin.com/company/146594637"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Kelcis on LinkedIn"
+            className="inline-flex transition-colors hover:text-sand"
+          >
+            <LinkedInIcon />
+          </a>
         </div>
       </div>
     </footer>

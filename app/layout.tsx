@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s · Kelcis",
   },
   description:
-    "Kelcis is a technology consultancy for the GCC. We design, run and refine service operations: Freshworks consulting, managed services, integrations and automation.",
+    "Kelcis is a technology consultancy for the GCC. Implementation, integrations, automation and ongoing support for service operations.",
   openGraph: {
     type: "website",
     locale: "en_AE",

@@ -1,25 +1,31 @@
-import { Hero } from "@/components/marketing/Hero";
-import { WhoWeAre } from "@/components/marketing/WhoWeAre";
-import { Philosophy } from "@/components/marketing/Philosophy";
-import { ServicesMosaic } from "@/components/marketing/ServicesMosaic";
-import { WhyKelcis } from "@/components/marketing/WhyKelcis";
-import { HowWeWork } from "@/components/marketing/HowWeWork";
-import { Capabilities } from "@/components/marketing/Capabilities";
-import { Industries } from "@/components/marketing/Industries";
-import { CtaBand } from "@/components/marketing/CtaBand";
+import { HomeHero } from "@/components/home/HomeHero";
+import { WhyGrid } from "@/components/home/WhyGrid";
+import { Process } from "@/components/home/Process";
+import { MidCta } from "@/components/home/MidCta";
+import { Engagement } from "@/components/home/Engagement";
+import { CapabilityCards } from "@/components/home/CapabilityCards";
+import { Audience } from "@/components/home/Audience";
+import { Platforms } from "@/components/home/Platforms";
+import { Commitments } from "@/components/home/Commitments";
+import { RegionTicker } from "@/components/home/RegionTicker";
+import { Faq } from "@/components/home/Faq";
+import { ClosingContact } from "@/components/home/ClosingContact";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <WhoWeAre />
-      <Philosophy />
-      <ServicesMosaic />
-      <WhyKelcis />
-      <HowWeWork />
-      <Capabilities />
-      <Industries />
-      <CtaBand />
+      <HomeHero />
+      <WhyGrid />
+      <Process />
+      <MidCta />
+      <Engagement />
+      <CapabilityCards />
+      <Audience />
+      <Platforms />
+      <Commitments />
+      <RegionTicker />
+      <Faq />
+      <ClosingContact />
     </>
   );
 }

@@ -1,34 +1,18 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
+  /** Kept for call-site compatibility. The reveal is scroll-linked in CSS. */
   delay?: number;
   className?: string;
 };
 
 /**
- * Fade-and-rise reveal on scroll. Renders a plain div when the user
- * prefers reduced motion.
+ * Subtle fade-and-rise as a block scrolls into view. Pure CSS
+ * (scroll-driven animation, see .reveal in globals.css), so it ships no
+ * JavaScript. Browsers without support, and reduced-motion users, simply
+ * see the content.
  */
-export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+export function Reveal({ children, className }: RevealProps) {
+  return <div className={`reveal ${className ?? ""}`}>{children}</div>;
 }
